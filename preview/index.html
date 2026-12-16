@@ -293,7 +293,6 @@ button{cursor:pointer}
     }else{
       pedir.appendChild(boton('Escribir a FONACER por WhatsApp','Hola FONACER, quiero información sobre los convenios (portafolio digital).'));
     }
-    try{history.replaceState(null,'','#'+info[v[0]].id);}catch(e){}
   }
   function ir(i){
     i=Math.max(0,Math.min(N-1,i));
@@ -311,7 +310,9 @@ button{cursor:pointer}
     info.forEach(function(p,k){if(p.id===id)i=k;});
     return i;
   }
-  var h0=Math.max(0,desdeHash());
+  /* El catálogo siempre abre en la portada, aunque el enlace traiga una sección (#salud...); la dirección queda limpia. */
+  var h0=0;
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   medir();
   if(window.St&&St.PageFlip){
     try{
@@ -535,7 +536,11 @@ button{cursor:pointer}
 
   if(!pf&&h0>0)paginas[h0].scrollIntoView({block:'start'});
   pintar(pf?pf.getCurrentPageIndex():h0);
-  window.addEventListener('hashchange',function(){var i=desdeHash();if(i>=0)ir(i);});
+  /* Un enlace con sección pegado en la misma pestaña también lleva a la portada y deja la dirección limpia. */
+  window.addEventListener('hashchange',function(){
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    ir(0);
+  });
 })();
 </script>
 </body>
