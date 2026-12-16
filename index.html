@@ -64,19 +64,74 @@ button{cursor:pointer}
 .mesa.sinlibro{overflow-y:auto;align-items:flex-start}
 .marco{width:min(100%,360px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
 .pagina{background:var(--papel);overflow:hidden}
-.pagina img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pagina>img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .sinlibro .pagina{margin-bottom:12px}
-.sinlibro .pagina img{height:auto}
+.sinlibro .pagina>img{height:auto}
 .paso{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;z-index:5}
 .paso:hover:not(:disabled){background:rgba(255,255,255,.22)}
 .paso:disabled{opacity:.25;cursor:default}
 .paso.ant{left:16px}.paso.sig{right:16px}
 @media (max-width:760px){.mesa>.paso{display:none}}
+
+/* Portada viva: la portada animada por capas (1055x1491, carpeta portada/) dentro de la primera página del libro.
+   El script la escala con transform para ocupar exactamente la página. p01.webp queda debajo como respaldo
+   (sin libro, sin JavaScript o si falla una capa) y es la imagen del modo ampliado.
+   Capas, posiciones y animaciones son las de la muestra; solo se agrupan bajo .viva y las tarjetas pasan a ser botones. */
+.viva{display:none;position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mesa.viva-on .viva{display:block}
+.mesa.viva-on #portada>img{visibility:hidden}
+.viva .hoja{position:absolute;left:0;top:0;width:1055px;height:1491px;overflow:hidden;background:#f3f7f8;transform-origin:0 0}
+.viva img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.viva .placa{position:absolute;inset:0;width:100%;height:100%;animation:pv-placa 1.2s ease-out both}
+.viva .capa{position:absolute;display:block;margin:0}
+.viva .cat{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.viva .cat img{display:block;width:100%;height:100%}
+.viva .cat:focus-visible,.viva .pasa:focus-visible{outline:9px solid #ffb400;outline-offset:6px}
+
+@keyframes pv-placa{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes pv-bajar{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes pv-subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pv-golpe{0%{opacity:0;transform:scale(.6) rotate(-4deg)}65%{opacity:1;transform:scale(1.05) rotate(.6deg)}100%{opacity:1;transform:none}}
+@keyframes pv-barrer{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes pv-despegar{0%{opacity:0;transform:translate(-430px,190px) scale(.45) rotate(8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pv-planear{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(7px,-9px) rotate(-1.200deg)}}
+@keyframes pv-saltar{0%{opacity:0;transform:translateY(50px) scale(.7)}70%{opacity:1;transform:translateY(-9px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes pv-flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pv-brillo{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes pv-latir{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.55)}50%{transform:scale(1.06);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 18px rgba(255,255,255,0)}}
+@keyframes pv-flecha{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+
+.viva .logo{animation:pv-bajar .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.viva .pre{animation:pv-subir .7s .7s cubic-bezier(.2,.8,.2,1) both}
+.viva .pill{animation:pv-golpe .8s 1s cubic-bezier(.2,.9,.2,1) both;transform-origin:50% 60%}
+.viva .destello{position:absolute;left:78px;top:426px;width:902px;height:170px;border-radius:44px;transform:skewX(-9deg);overflow:hidden;pointer-events:none}
+.viva .destello i{position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:pv-brillo 4.5s 2s ease-in-out infinite}
+.viva .sub{animation:pv-barrer .8s 1.55s ease-out both}
+.viva .avion{animation:pv-despegar 1.5s 1.7s cubic-bezier(.2,.7,.2,1) both,pv-planear 4s 3.3s ease-in-out infinite;transform-origin:50% 50%}
+.viva .cat{animation:pv-saltar .6s both,pv-flotar 5s ease-in-out infinite}
+.viva .cat:nth-of-type(1){animation-delay:2.3s,3.2s}.viva .cat:nth-of-type(2){animation-delay:2.42s,3.7s}.viva .cat:nth-of-type(3){animation-delay:2.54s,4.2s}
+.viva .cat:nth-of-type(4){animation-delay:2.66s,3.9s}.viva .cat:nth-of-type(5){animation-delay:2.78s,3.4s}.viva .cat:nth-of-type(6){animation-delay:2.9s,4.5s}
+.viva .pasa{position:absolute;right:38px;bottom:40px;display:flex;align-items:center;gap:12px;margin:0;border:0;background:#fff;color:#07535a;font:700 24px "Montserrat",Arial,sans-serif;padding:16px 22px 16px 28px;border-radius:999px;cursor:pointer;animation:pv-subir .6s 3.4s both,pv-latir 2.2s 4.1s ease-in-out infinite}
+.viva .pasa b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rojo);color:#fff;font-size:30px;line-height:1;padding-bottom:4px;pointer-events:none;animation:pv-flecha 1.1s 4.1s ease-in-out infinite}
+/* Mientras cargan las capas, la animación espera en su primer cuadro. */
+.viva.cargando,.viva.cargando *{animation-play-state:paused!important}
 </style>
 <main class="mesa" id="mesa">
   <div class="marco" id="marco">
     <div id="libro">
-      <div class="pagina" id="portada" data-t="Portada" data-density="hard"><img src="p01.webp" width="1055" height="1492" alt="Portada. Logo de FONACER con el lema Tu confianza, la mejor recompensa. Portafolio de Convenios. Beneficios para nuestros asociados. Categorías: Hogar, Salud, Entretenimiento, Viajes, Movilidad y Protección."></div>
+      <div class="pagina" id="portada" data-t="Portada" data-density="hard"><img src="p01.webp" width="1055" height="1492" alt="Portada. Logo de FONACER con el lema Tu confianza, la mejor recompensa. Portafolio de Convenios. Beneficios para nuestros asociados. Ilustración con una casa, un corazón, una claqueta de cine, un avión, un carro y un escudo. Categorías: Hogar, Salud, Entretenimiento, Viajes, Movilidad y Protección.">
+        <div class="viva cargando" id="viva"><div class="hoja">
+          <img class="placa" src="portada/placa.webp" alt="">
+          <img class="capa logo" src="portada/logo.webp" alt="FONACER. Tu confianza, la mejor recompensa" style="left:235px;top:38px;width:637px;height:260px">
+          <img class="capa pre" src="portada/pre.webp" alt="Portafolio de" style="left:225px;top:315px;width:610px;height:103px">
+          <img class="capa pill" src="portada/pill.webp" alt="Convenios" style="left:55px;top:412px;width:945px;height:200px">
+          <div class="destello" aria-hidden="true"><i></i></div>
+          <img class="capa sub" src="portada/sub.webp" alt="Beneficios para nuestros asociados" style="left:60px;top:612px;width:935px;height:116px">
+          <img class="capa avion" src="portada/avion.webp" alt="" style="left:470px;top:740px;width:265px;height:150px">
+          <div class="cats" role="group" aria-label="Categorías"><button class="capa cat" type="button" data-ir="hogar" title="Ir a Hogar" style="left:48px;top:1125px;width:168px;height:180px"><img src="portada/c1.webp" alt="Hogar"></button><button class="capa cat" type="button" data-ir="salud" title="Ir a Salud" style="left:214px;top:1125px;width:158px;height:180px"><img src="portada/c2.webp" alt="Salud"></button><button class="capa cat" type="button" data-ir="entretenimiento" title="Ir a Entretenimiento" style="left:370px;top:1125px;width:160px;height:180px"><img src="portada/c3.webp" alt="Entretenimiento"></button><button class="capa cat" type="button" data-ir="viajes" title="Ir a Viajes" style="left:527px;top:1125px;width:160px;height:180px"><img src="portada/c4.webp" alt="Viajes"></button><button class="capa cat" type="button" data-ir="movilidad" title="Ir a Movilidad" style="left:684px;top:1125px;width:160px;height:180px"><img src="portada/c5.webp" alt="Movilidad"></button><button class="capa cat" type="button" data-ir="proteccion" title="Ir a Protección" style="left:842px;top:1125px;width:166px;height:180px"><img src="portada/c6.webp" alt="Protección"></button></div>
+          <button class="pasa" type="button" data-pasa>Pasa la página <b aria-hidden="true">&#8250;</b></button>
+        </div></div>
+      </div>
       <div class="pagina" id="como-usar" data-t="Cómo usar tus convenios"><img src="p02.webp" width="1055" height="1492" alt="Cómo usar tus convenios: 1. Elige tu convenio. 2. Consulta con FONACER disponibilidad, proceso y condiciones. 3. Define tus cuotas. 4. Recibe tu beneficio. La boletería de Piscilago, Mundo Aventura, Parque Jaime Duque y Cine Colombia no tiene cobro de interés."></div>
       <div class="pagina" id="hogar" data-t="Hogar y compras" data-c="Alkosto|Universal"><img src="p03.webp" width="1055" height="1492" alt="Hogar y compras. Alkosto: envía a FONACER la captura del producto con su valor para validar cupo y definir cuotas; se recoge en tienda o se envía a domicilio. Universal (antes Landers): proceso similar. El valor de la compra se paga a FONACER en las cuotas elegidas."></div>
       <div class="pagina" id="salud" data-t="Salud y bienestar" data-c="Emi|Vidal Tovar oftalmología"><img src="p04.webp" width="1055" height="1492" alt="Salud y bienestar. Emi: medicina domiciliaria. Vidal Tovar Hedimers Andelso: servicios visuales y oftalmológicos. Comunícate con FONACER para conocer proceso, condiciones y forma de pago."></div>
@@ -190,7 +245,7 @@ button{cursor:pointer}
   var R=1055/1492,TEL='573162520197';
   var mesa=document.getElementById('mesa'),marco=document.getElementById('marco'),libro=document.getElementById('libro');
   var paginas=[].slice.call(libro.querySelectorAll('.pagina'));
-  var info=paginas.map(function(p){var im=p.querySelector('img');return {id:p.id,t:p.dataset.t,c:p.dataset.c?p.dataset.c.split('|'):[],src:im.getAttribute('src'),alt:im.alt};});
+  var info=paginas.map(function(p){var im=p.querySelector(':scope>img');return {id:p.id,t:p.dataset.t,c:p.dataset.c?p.dataset.c.split('|'):[],src:im.getAttribute('src'),alt:im.alt};});
   var N=info.length;
   var enlaces=[].slice.call(document.querySelectorAll('.indice a'));
   var titulo=document.getElementById('titulo'),cuenta=document.getElementById('cuenta'),barra=document.getElementById('barra');
@@ -237,7 +292,6 @@ button{cursor:pointer}
     }else{
       pedir.appendChild(boton('Escribir a FONACER por WhatsApp','Hola FONACER, quiero información sobre los convenios (portafolio digital).'));
     }
-    try{history.replaceState(null,'','#'+info[v[0]].id);}catch(e){}
   }
   function ir(i){
     i=Math.max(0,Math.min(N-1,i));
@@ -255,7 +309,9 @@ button{cursor:pointer}
     info.forEach(function(p,k){if(p.id===id)i=k;});
     return i;
   }
-  var h0=Math.max(0,desdeHash());
+  /* El catálogo siempre abre en la portada, aunque el enlace traiga una sección (#salud...); la dirección queda limpia. */
+  var h0=0;
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   medir();
   if(window.St&&St.PageFlip){
     try{
@@ -268,6 +324,38 @@ button{cursor:pointer}
     }catch(e){pf=null;}
   }
   if(!pf)mesa.classList.add('sinlibro');
+
+  /* ---- Portada viva ---- */
+  var viva=document.getElementById('viva');
+  if(pf&&viva&&window.ResizeObserver){
+    var hojaViva=viva.querySelector('.hoja');
+    /* Escala la hoja de 1055x1491 al tamaño exacto de la página. Mientras PageFlip oculta la portada mide 0 y se ignora. */
+    new ResizeObserver(function(es){
+      var r=es[es.length-1].contentRect;
+      if(r.width>0&&r.height>0)hojaViva.style.transform='scale('+(r.width/1055)+','+(r.height/1491)+')';
+    }).observe(viva);
+    mesa.classList.add('viva-on');
+    /* La animación arranca cuando todas las capas cargaron; si alguna falla, queda la imagen de respaldo. */
+    var soltada=false;
+    function soltar(){if(!soltada){soltada=true;viva.classList.remove('cargando');}}
+    function cargada(im){return new Promise(function(ok,mal){
+      if(im.complete){if(im.naturalWidth)ok();else mal();return;}
+      im.addEventListener('load',ok,{once:true});im.addEventListener('error',mal,{once:true});
+    });}
+    var capas=[].slice.call(viva.querySelectorAll('img'));
+    Promise.all(capas.map(cargada))
+      .then(function(){return Promise.all(capas.map(function(im){return im.decode?im.decode().catch(function(){}):0;}));})
+      .then(soltar,function(){mesa.classList.remove('viva-on');soltar();});
+    setTimeout(soltar,6000);
+    /* Tarjetas: llevan a su sección. "Pasa la página": página siguiente. PageFlip ignora los clics sobre <button>
+       (sus imágenes internas no reciben eventos), así que no se suma un segundo paso de página. */
+    viva.addEventListener('click',function(e){
+      var b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-pasa')){paso(1);return;}
+      for(var k=0;k<N;k++)if(info[k].id===b.dataset.ir){ir(k);return;}
+    });
+  }else if(viva){viva.parentNode.removeChild(viva);}
 
   /* PageFlip pasa a vista de una página cuando el ancho es <= 2*minWidth: se ajusta el umbral al ancho elegido. */
   function ajustar(){
@@ -447,7 +535,11 @@ button{cursor:pointer}
 
   if(!pf&&h0>0)paginas[h0].scrollIntoView({block:'start'});
   pintar(pf?pf.getCurrentPageIndex():h0);
-  window.addEventListener('hashchange',function(){var i=desdeHash();if(i>=0)ir(i);});
+  /* Un enlace con sección pegado en la misma pestaña también lleva a la portada y deja la dirección limpia. */
+  window.addEventListener('hashchange',function(){
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    ir(0);
+  });
 })();
 </script>
 </body>
