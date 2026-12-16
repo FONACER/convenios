@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de convenios FONACER</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Catálogo digital del portafolio de convenios de FONACER para sus asociados. Es un libro que se hojea: la página se pasa arrastrando la esquina, tocando o con flechas, y tiene índice por categoría: hogar, salud, entretenimiento, viajes, movilidad y protección. Cada página trae botones para pedir información de un convenio por WhatsApp. Folleto interactivo, revista digital, flipbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: una pantalla. Cabecera clara con marca e índice, mesa oscura donde reposa el libro, franja de control, y pie claro con las solicitudes por WhatsApp. Un solo tema, con los colores del catálogo. */
+:root{
+  --verde:#06818a; --verde-osc:#07535a; --mesa-1:#0d4a50; --mesa-2:#062a2e; --rojo:#d81f2a;
+  --tinta:#16292b; --gris:#5a6c6e; --papel:#ffffff; --linea:#dbe5e5; --wa:#0f8a4a;
+  --display:"Montserrat","Trebuchet MS",Arial,sans-serif; --body:"Figtree","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--mesa-2);color:var(--tinta);font-family:var(--body);font-size:15px;line-height:1.4;display:flex;flex-direction:column;overflow:hidden}
+a,button{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cab{flex:none;background:var(--papel);padding:0 20px;box-shadow:0 1px 0 var(--linea)}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 8px}
+.marca h1{margin:0;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.marca h1 b{font-style:italic;font-weight:800;font-size:19px;color:var(--verde);letter-spacing:0}
+.marca h1 b i{color:var(--rojo);font-style:inherit}
+.marca h1 span{color:var(--gris);border-left:2px solid var(--rojo);padding-left:10px}
+.contacto{flex:none;text-decoration:none;font-weight:600;font-size:13px;color:var(--verde-osc);border:1px solid var(--verde);border-radius:8px;padding:7px 12px;white-space:nowrap}
+.indice{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -8px}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-weight:500;font-size:13.5px;color:var(--gris);padding:8px 10px 9px;border-bottom:3px solid transparent}
+.indice a:hover{color:var(--verde-osc)}
+.indice a[aria-current="true"]{color:var(--verde-osc);font-weight:600;border-bottom-color:var(--rojo)}
+@media (max-width:520px){.cab{padding:0 16px}.marca h1 span{display:none}}
+</style>
+<header class="cab">
+  <div class="marca">
+    <h1><b><i>fo</i>nacer</b><span>Portafolio de convenios</span></h1>
+    <a class="contacto" href="https://wa.me/573162520197?text=Hola%20FONACER%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20convenios%20(portafolio%20digital)." target="_blank" rel="noopener">WhatsApp 316 252 0197</a>
+  </div>
+  <nav class="indice" aria-label="Secciones del catálogo">
+    <a href="#portada" data-p="0">Portada</a>
+    <a href="#como-usar" data-p="1">Cómo usarlos</a>
+    <a href="#hogar" data-p="2">Hogar</a>
+    <a href="#salud" data-p="3">Salud</a>
+    <a href="#entretenimiento" data-p="4">Entretenimiento</a>
+    <a href="#viajes" data-p="5">Viajes</a>
+    <a href="#movilidad" data-p="6">Movilidad</a>
+    <a href="#proteccion" data-p="7" data-hasta="8">Protección y seguros</a>
+    <a href="#contacto" data-p="9">Contacto</a>
+  </nav>
+</header>
+
+<style>
+.mesa{flex:1;min-height:0;position:relative;background:radial-gradient(120% 90% at 50% 35%,var(--mesa-1),var(--mesa-2));display:flex;align-items:center;justify-content:center;padding:14px 16px;overflow:hidden}
+.mesa.sinlibro{overflow-y:auto;align-items:flex-start}
+.marco{width:min(100%,360px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.pagina{background:var(--papel);overflow:hidden}
+.pagina>img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sinlibro .pagina{margin-bottom:12px}
+.sinlibro .pagina>img{height:auto}
+.paso{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;z-index:5}
+.paso:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.paso:disabled{opacity:.25;cursor:default}
+.paso.ant{left:16px}.paso.sig{right:16px}
+@media (max-width:760px){.mesa>.paso{display:none}}
+
+/* Portada viva: la portada animada por capas (1055x1491, carpeta portada/) dentro de la primera página del libro.
+   El script la escala con transform para ocupar exactamente la página. p01.webp queda debajo como respaldo
+   (sin libro, sin JavaScript o si falla una capa) y es la imagen del modo ampliado.
+   Capas, posiciones y animaciones son las de la muestra; solo se agrupan bajo .viva y las tarjetas pasan a ser botones. */
+.viva{display:none;position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mesa.viva-on .viva{display:block}
+.mesa.viva-on #portada>img{visibility:hidden}
+.viva .hoja{position:absolute;left:0;top:0;width:1055px;height:1491px;overflow:hidden;background:#f3f7f8;transform-origin:0 0}
+.viva img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.viva .placa{position:absolute;inset:0;width:100%;height:100%;animation:pv-placa 1.2s ease-out both}
+.viva .capa{position:absolute;display:block;margin:0}
+.viva .cat{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.viva .cat img{display:block;width:100%;height:100%}
+.viva .cat:focus-visible,.viva .pasa:focus-visible{outline:9px solid #ffb400;outline-offset:6px}
+
+@keyframes pv-placa{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes pv-bajar{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes pv-subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pv-golpe{0%{opacity:0;transform:scale(.6) rotate(-4deg)}65%{opacity:1;transform:scale(1.05) rotate(.6deg)}100%{opacity:1;transform:none}}
+@keyframes pv-barrer{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes pv-despegar{0%{opacity:0;transform:translate(-430px,190px) scale(.45) rotate(8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes pv-planear{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(7px,-9px) rotate(-1.200deg)}}
+@keyframes pv-saltar{0%{opacity:0;transform:translateY(50px) scale(.7)}70%{opacity:1;transform:translateY(-9px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes pv-flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pv-brillo{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes pv-latir{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.55)}50%{transform:scale(1.06);box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 18px rgba(255,255,255,0)}}
+@keyframes pv-flecha{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+
+.viva .logo{animation:pv-bajar .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.viva .pre{animation:pv-subir .7s .7s cubic-bezier(.2,.8,.2,1) both}
+.viva .pill{animation:pv-golpe .8s 1s cubic-bezier(.2,.9,.2,1) both;transform-origin:50% 60%}
+.viva .destello{position:absolute;left:78px;top:426px;width:902px;height:170px;border-radius:44px;transform:skewX(-9deg);overflow:hidden;pointer-events:none}
+.viva .destello i{position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:pv-brillo 4.5s 2s ease-in-out infinite}
+.viva .sub{animation:pv-barrer .8s 1.55s ease-out both}
+.viva .avion{animation:pv-despegar 1.5s 1.7s cubic-bezier(.2,.7,.2,1) both,pv-planear 4s 3.3s ease-in-out infinite;transform-origin:50% 50%}
+.viva .cat{animation:pv-saltar .6s both,pv-flotar 5s ease-in-out infinite}
+.viva .cat:nth-of-type(1){animation-delay:2.3s,3.2s}.viva .cat:nth-of-type(2){animation-delay:2.42s,3.7s}.viva .cat:nth-of-type(3){animation-delay:2.54s,4.2s}
+.viva .cat:nth-of-type(4){animation-delay:2.66s,3.9s}.viva .cat:nth-of-type(5){animation-delay:2.78s,3.4s}.viva .cat:nth-of-type(6){animation-delay:2.9s,4.5s}
+.viva .pasa{position:absolute;right:38px;bottom:40px;display:flex;align-items:center;gap:12px;margin:0;border:0;background:#fff;color:#07535a;font:700 24px "Montserrat",Arial,sans-serif;padding:16px 22px 16px 28px;border-radius:999px;cursor:pointer;animation:pv-subir .6s 3.4s both,pv-latir 2.2s 4.1s ease-in-out infinite}
+.viva .pasa b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rojo);color:#fff;font-size:30px;line-height:1;padding-bottom:4px;pointer-events:none;animation:pv-flecha 1.1s 4.1s ease-in-out infinite}
+/* Mientras cargan las capas, la animación espera en su primer cuadro. */
+.viva.cargando,.viva.cargando *{animation-play-state:paused!important}
+</style>
+<main class="mesa" id="mesa">
+  <div class="marco" id="marco">
+    <div id="libro">
+      <div class="pagina" id="portada" data-t="Portada" data-density="hard"><img src="p01.webp" width="1055" height="1492" alt="Portada. Logo de FONACER con el lema Tu confianza, la mejor recompensa. Portafolio de Convenios. Beneficios para nuestros asociados. Ilustración con una casa, un corazón, una claqueta de cine, un avión, un carro y un escudo. Categorías: Hogar, Salud, Entretenimiento, Viajes, Movilidad y Protección.">
+        <div class="viva cargando" id="viva"><div class="hoja">
+          <img class="placa" src="portada/placa.webp" alt="">
+          <img class="capa logo" src="portada/logo.webp" alt="FONACER. Tu confianza, la mejor recompensa" style="left:235px;top:38px;width:637px;height:260px">
+          <img class="capa pre" src="portada/pre.webp" alt="Portafolio de" style="left:225px;top:315px;width:610px;height:103px">
+          <img class="capa pill" src="portada/pill.webp" alt="Convenios" style="left:55px;top:412px;width:945px;height:200px">
+          <div class="destello" aria-hidden="true"><i></i></div>
+          <img class="capa sub" src="portada/sub.webp" alt="Beneficios para nuestros asociados" style="left:60px;top:612px;width:935px;height:116px">
+          <img class="capa avion" src="portada/avion.webp" alt="" style="left:470px;top:740px;width:265px;height:150px">
+          <div class="cats" role="group" aria-label="Categorías"><button class="capa cat" type="button" data-ir="hogar" title="Ir a Hogar" style="left:48px;top:1125px;width:168px;height:180px"><img src="portada/c1.webp" alt="Hogar"></button><button class="capa cat" type="button" data-ir="salud" title="Ir a Salud" style="left:214px;top:1125px;width:158px;height:180px"><img src="portada/c2.webp" alt="Salud"></button><button class="capa cat" type="button" data-ir="entretenimiento" title="Ir a Entretenimiento" style="left:370px;top:1125px;width:160px;height:180px"><img src="portada/c3.webp" alt="Entretenimiento"></button><button class="capa cat" type="button" data-ir="viajes" title="Ir a Viajes" style="left:527px;top:1125px;width:160px;height:180px"><img src="portada/c4.webp" alt="Viajes"></button><button class="capa cat" type="button" data-ir="movilidad" title="Ir a Movilidad" style="left:684px;top:1125px;width:160px;height:180px"><img src="portada/c5.webp" alt="Movilidad"></button><button class="capa cat" type="button" data-ir="proteccion" title="Ir a Protección" style="left:842px;top:1125px;width:166px;height:180px"><img src="portada/c6.webp" alt="Protección"></button></div>
+          <button class="pasa" type="button" data-pasa>Pasa la página <b aria-hidden="true">&#8250;</b></button>
+        </div></div>
+      </div>
+      <div class="pagina" id="como-usar" data-t="Cómo usar tus convenios"><img src="p02.webp" width="1055" height="1492" alt="Cómo usar tus convenios: 1. Elige tu convenio. 2. Consulta con FONACER disponibilidad, proceso y condiciones. 3. Define tus cuotas. 4. Recibe tu beneficio. La boletería de Piscilago, Mundo Aventura, Parque Jaime Duque y Cine Colombia no tiene cobro de interés."></div>
+      <div class="pagina" id="hogar" data-t="Hogar y compras" data-c="Alkosto|Universal"><img src="p03.webp" width="1055" height="1492" alt="Hogar y compras. Alkosto: envía a FONACER la captura del producto con su valor para validar cupo y definir cuotas; se recoge en tienda o se envía a domicilio. Universal (antes Landers): proceso similar. El valor de la compra se paga a FONACER en las cuotas elegidas."></div>
+      <div class="pagina" id="salud" data-t="Salud y bienestar" data-c="Emi|Vidal Tovar oftalmología"><img src="p04.webp" width="1055" height="1492" alt="Salud y bienestar. Emi: medicina domiciliaria. Vidal Tovar Hedimers Andelso: servicios visuales y oftalmológicos. Comunícate con FONACER para conocer proceso, condiciones y forma de pago."></div>
+      <div class="pagina" id="entretenimiento" data-t="Entretenimiento y recreación" data-c="Boletas Cine Colombia|Combos Cine Colombia|Piscilago"><img src="p05.webp" width="1055" height="1492" alt="Entretenimiento y recreación. Boletas de Cine Colombia, digitales con código QR, sin cobro de interés. Combos de confitería de Cine Colombia: crispetas medianas y gaseosa. Piscilago: almuerzo, helado, tarjeta de asistencia médica y acceso a las atracciones, sin transporte, sin cobro de interés."></div>
+      <div class="pagina" id="viajes" data-t="Entretenimiento y viajes" data-c="Mundo Aventura|Parque Jaime Duque|JEPS Travel"><img src="p06.webp" width="1055" height="1492" alt="Entretenimiento y viajes. Mundo Aventura: boletería pasaporte Gold con helado, sin cobro de interés. Parque Jaime Duque: boletas físicas, con atracciones no cubiertas, sin cobro de interés. JEPS Travel: agencia de viajes."></div>
+      <div class="pagina" id="movilidad" data-t="Movilidad" data-c="Cascos Store|Terpel"><img src="p07.webp" width="1055" height="1492" alt="Movilidad. Cascos Store: accesorios para moto. Terpel: beneficios en combustible. Comunícate con FONACER para conocer proceso, disponibilidad y cuotas."></div>
+      <div class="pagina" id="proteccion" data-t="Protección y seguros" data-c="Capillas de la Fe|GES|Liberty Seguros|Recordar"><img src="p08.webp" width="1055" height="1492" alt="Protección y seguros. Capillas de la Fe: servicios exequiales. GES Grupo Empresarial Solidario: seguros. Liberty Seguros: seguros. Recordar: servicios exequiales."></div>
+      <div class="pagina" id="seguros" data-t="Protección y seguros" data-c="SBS Seguros|Sura"><img src="p09.webp" width="1055" height="1492" alt="Protección y seguros, más alternativas. SBS Seguros y Sura. Todos los convenios están sujetos a validación, disponibilidad y condiciones vigentes."></div>
+      <div class="pagina" id="contacto" data-t="Información importante" data-density="hard"><img src="p10.webp" width="1055" height="1492" alt="Información importante. Para conocer cómo acceder a cada convenio, sus restricciones, vigencia y proceso de uso, comunícate con FONACER. WhatsApp 3162520197. Correo fonacer@cerescos.com. Los convenios y sus condiciones están sujetos a disponibilidad y validación con FONACER."></div>
+    </div>
+  </div>
+  <button class="paso ant" data-paso="-1" type="button" aria-label="Página anterior">&#8249;</button>
+  <button class="paso sig" data-paso="1" type="button" aria-label="Página siguiente">&#8250;</button>
+</main>
+
+<style>
+.control{flex:none;background:var(--mesa-2);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 20px 10px;border-top:1px solid rgba(255,255,255,.08)}
+.control .mini{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:19px;line-height:1;display:none;place-items:center;flex:none}
+.control .mini:disabled{opacity:.3}
+@media (max-width:760px){.control{padding:8px 16px 10px}.control .mini{display:grid}}
+.avance{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.avance p{margin:0;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.avance p strong{font-family:var(--display);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avance p span{flex:none;opacity:.75;font-variant-numeric:tabular-nums}
+.barra{height:3px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+.barra i{display:block;height:100%;width:10%;background:var(--rojo);transition:width .4s}
+.ampliar{flex:none;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px}
+.ampliar:hover{background:rgba(255,255,255,.12)}
+</style>
+<div class="control">
+  <button class="mini" data-paso="-1" type="button" aria-label="Página anterior">&#8249;</button>
+  <div class="avance" aria-live="polite">
+    <p><strong id="titulo">Portada</strong><span id="cuenta">Página 1 de 10</span></p>
+    <div class="barra"><i id="barra"></i></div>
+  </div>
+  <button class="mini" data-paso="1" type="button" aria-label="Página siguiente">&#8250;</button>
+  <button class="ampliar" id="ampliar" type="button">Ampliar</button>
+</div>
+
+<style>
+.pie{flex:none;background:var(--papel);padding:10px 20px 12px;display:flex;flex-direction:column;gap:8px}
+.pedir{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-height:34px}
+.pedir b{font-weight:600;font-size:13px;color:var(--gris);flex-basis:100%}
+.pedir a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--wa);color:#fff;font-weight:600;font-size:13px;padding:7px 12px;border-radius:8px}
+.pedir a::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.pedir a:hover{filter:brightness(1.08)}
+.datos{font-size:12px;color:var(--gris);margin:0}
+.datos a{color:var(--verde-osc);font-weight:600}
+@media (min-width:761px){.pie{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}.pedir b{flex-basis:auto}.datos{text-align:right;max-width:40ch}}
+@media (max-width:520px){.pie{padding:10px 16px 12px}}
+</style>
+<footer class="pie">
+  <div class="pedir" id="pedir">
+    <a href="https://wa.me/573162520197?text=Hola%20FONACER%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20convenios%20(portafolio%20digital)." target="_blank" rel="noopener">Escribir a FONACER por WhatsApp</a>
+  </div>
+  <p class="datos">Correo <a href="mailto:fonacer@cerescos.com">fonacer@cerescos.com</a> · Convenios sujetos a disponibilidad y validación con FONACER.</p>
+</footer>
+
+<style>
+/* Modo de lectura ampliada: barra con contador, zoom y cierre; visor con desplazamiento; pie con las solicitudes por WhatsApp. */
+.lupa{position:fixed;inset:0;background:#041a1d;color:#fff;display:none;flex-direction:column;z-index:10000}
+.lupa.abierta{display:flex}
+.lbarra{flex:none;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--mesa-2);border-bottom:1px solid rgba(255,255,255,.1)}
+.lbarra p{margin:0;flex:1;min-width:0;font-size:13px;display:flex;align-items:baseline;gap:12px}
+.lbarra p strong{font-family:var(--display);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbarra p span{flex:none;opacity:.8;font-variant-numeric:tabular-nums}
+.lzoom{flex:none;display:flex;align-items:center;gap:6px}
+.lzoom output{min-width:44px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.lbtn{flex:none;min-width:36px;height:36px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:600;font-size:19px;line-height:1;display:grid;place-items:center}
+.lbtn:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.lbtn:disabled{opacity:.35;cursor:default}
+.cerrar{flex:none;height:36px;border:0;background:var(--rojo);color:#fff;font-weight:600;font-size:13px;padding:0 16px;border-radius:8px;margin-left:6px}
+.lcuerpo{flex:1;min-height:0;position:relative;display:flex}
+.lvis{flex:1;min-width:0;overflow:auto;display:flex;padding:12px;touch-action:pan-x pan-y;overscroll-behavior:contain;scrollbar-gutter:stable}
+.lhojas{margin:auto;flex:none;display:flex}
+.lhojas img{display:block;flex:none;height:auto;aspect-ratio:1055/1492;background:var(--papel);user-select:none;-webkit-user-drag:none}
+.lpaso{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(4,26,29,.72);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;z-index:2}
+.lpaso:hover:not(:disabled){background:rgba(4,26,29,.92)}
+.lpaso:disabled{opacity:.3;cursor:default}
+.lpaso.ant{left:14px}.lpaso.sig{right:26px}
+.lpie{flex:none;background:var(--papel);padding:8px 16px}
+.lpie .pedir{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.lpie .pedir::-webkit-scrollbar{display:none}
+.lpie .pedir b,.lpie .pedir a{flex:none;white-space:nowrap}
+.lpie .pedir b{flex-basis:auto}
+@media (max-width:760px){.lpie .pedir{flex-wrap:wrap;overflow:visible}.lpie .pedir b{flex-basis:100%}.lvis{padding:0}.lpaso{width:40px;height:40px}.lpaso.ant{left:6px}.lpaso.sig{right:6px}}
+@media (max-width:520px){.lbarra{padding:8px 12px;gap:8px}.lbarra p strong,.lzoom output{display:none}.cerrar{padding:0 12px;margin-left:2px}}
+</style>
+<div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Lectura ampliada del catálogo">
+  <div class="lbarra">
+    <p aria-live="polite"><strong id="lTitulo"></strong><span id="lCuenta"></span></p>
+    <div class="lzoom" role="group" aria-label="Zoom">
+      <button class="lbtn" id="zMenos" type="button" aria-label="Alejar" title="Alejar">&minus;</button>
+      <output id="zPct" aria-label="Nivel de zoom">100%</output>
+      <button class="lbtn" id="zMas" type="button" aria-label="Acercar" title="Acercar">+</button>
+      <button class="lbtn" id="zRest" type="button" aria-label="Restablecer zoom" title="Restablecer zoom"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.6h4.6"/></svg></button>
+    </div>
+    <button class="cerrar" id="cerrar" type="button">Cerrar</button>
+  </div>
+  <div class="lcuerpo">
+    <div class="lvis" id="lVis"><div class="lhojas" id="lupaHojas"></div></div>
+    <button class="lpaso ant" id="lAnt" type="button" aria-label="Página anterior">&#8249;</button>
+    <button class="lpaso sig" id="lSig" type="button" aria-label="Página siguiente">&#8250;</button>
+  </div>
+  <div class="lpie"><div class="pedir" id="lPedir"></div></div>
+</div>
+
+<script src="page-flip.js"></script>
+<script>
+(function(){
+  var R=1055/1492,TEL='573162520197';
+  var mesa=document.getElementById('mesa'),marco=document.getElementById('marco'),libro=document.getElementById('libro');
+  var paginas=[].slice.call(libro.querySelectorAll('.pagina'));
+  var info=paginas.map(function(p){var im=p.querySelector(':scope>img');return {id:p.id,t:p.dataset.t,c:p.dataset.c?p.dataset.c.split('|'):[],src:im.getAttribute('src'),alt:im.alt};});
+  var N=info.length;
+  var enlaces=[].slice.call(document.querySelectorAll('.indice a'));
+  var titulo=document.getElementById('titulo'),cuenta=document.getElementById('cuenta'),barra=document.getElementById('barra');
+  var pedir=document.getElementById('pedir'),pasos=[].slice.call(document.querySelectorAll('[data-paso]'));
+  var lupa=document.getElementById('lupa'),lupaHojas=document.getElementById('lupaHojas');
+  var pf=null,actual=0;
+
+  function medir(){
+    var cs=getComputedStyle(mesa);
+    var W=mesa.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var H=mesa.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    var doble=Math.min(W-124,2*H*R);            /* deja sitio a las flechas laterales */
+    if(W>=761&&doble>=660){marco.style.width=Math.floor(doble)+'px';}
+    else{marco.style.width=Math.floor(Math.max(200,Math.min(W,H*R,640)))+'px';}
+  }
+  function doblePagina(){return pf&&pf.getOrientation()==='landscape';}
+  function visibles(i){
+    if(!doblePagina()||i===0)return [i];
+    var izq=i%2===1?i:i-1;
+    return izq+1<N?[izq,izq+1]:[izq];
+  }
+  function wa(texto){return 'https://wa.me/'+TEL+'?text='+encodeURIComponent(texto);}
+  function boton(etiqueta,texto){var a=document.createElement('a');a.href=wa(texto);a.target='_blank';a.rel='noopener';a.textContent=etiqueta;return a;}
+
+  function pintar(i){
+    actual=i;
+    var v=visibles(i),ts=[],cs=[];
+    v.forEach(function(k){if(ts.indexOf(info[k].t)<0)ts.push(info[k].t);cs=cs.concat(info[k].c);});
+    titulo.textContent=ts.join(' · ');
+    cuenta.textContent=(v.length>1?'Páginas '+(v[0]+1)+' y '+(v[1]+1):'Página '+(v[0]+1))+' de '+N;
+    barra.style.width=((v[v.length-1]+1)/N*100)+'%';
+    pasos.forEach(function(b){b.disabled=+b.dataset.paso<0?v[0]===0:v[v.length-1]===N-1;});
+    enlaces.forEach(function(a){
+      var d=+a.dataset.p,f=+(a.dataset.hasta||a.dataset.p);
+      var on=v.some(function(k){return k>=d&&k<=f;});
+      if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+    });
+    var primero=document.querySelector('.indice a[aria-current]');
+    if(primero)primero.scrollIntoView({block:'nearest',inline:'nearest'});
+    pedir.textContent='';
+    if(cs.length){
+      var b=document.createElement('b');b.textContent='Pedir información por WhatsApp';pedir.appendChild(b);
+      cs.forEach(function(n){pedir.appendChild(boton(n,'Hola FONACER, quiero información sobre el convenio '+n+' (portafolio digital).'));});
+    }else{
+      pedir.appendChild(boton('Escribir a FONACER por WhatsApp','Hola FONACER, quiero información sobre los convenios (portafolio digital).'));
+    }
+    try{history.replaceState(null,'','#'+info[v[0]].id);}catch(e){}
+  }
+  function ir(i){
+    i=Math.max(0,Math.min(N-1,i));
+    if(!pf){paginas[i].scrollIntoView({block:'start'});pintar(i);return;}
+    if(visibles(actual).indexOf(i)>=0)return;
+    pf.flip(i);
+  }
+  function paso(d){
+    if(!pf){ir(actual+d);return;}
+    if(d>0)pf.flipNext();else pf.flipPrev();
+  }
+
+  function desdeHash(){
+    var id=location.hash.slice(1),i=-1;
+    info.forEach(function(p,k){if(p.id===id)i=k;});
+    return i;
+  }
+  var h0=Math.max(0,desdeHash());
+  medir();
+  if(window.St&&St.PageFlip){
+    try{
+      pf=new St.PageFlip(libro,{width:1055,height:1492,size:'stretch',minWidth:200,maxWidth:1055,minHeight:283,maxHeight:1492,
+        showCover:true,usePortrait:true,autoSize:true,drawShadow:true,maxShadowOpacity:.45,flippingTime:850,
+        mobileScrollSupport:false,swipeDistance:24,startZIndex:1,startPage:h0});
+      pf.loadFromHTML(paginas);
+      pf.on('flip',function(e){pintar(e.data);});
+      pf.on('changeOrientation',function(){setTimeout(function(){pintar(pf.getCurrentPageIndex());},0);});
+    }catch(e){pf=null;}
+  }
+  if(!pf)mesa.classList.add('sinlibro');
+
+  /* ---- Portada viva ---- */
+  var viva=document.getElementById('viva');
+  if(pf&&viva&&window.ResizeObserver){
+    var hojaViva=viva.querySelector('.hoja');
+    /* Escala la hoja de 1055x1491 al tamaño exacto de la página. Mientras PageFlip oculta la portada mide 0 y se ignora. */
+    new ResizeObserver(function(es){
+      var r=es[es.length-1].contentRect;
+      if(r.width>0&&r.height>0)hojaViva.style.transform='scale('+(r.width/1055)+','+(r.height/1491)+')';
+    }).observe(viva);
+    mesa.classList.add('viva-on');
+    /* La animación arranca cuando todas las capas cargaron; si alguna falla, queda la imagen de respaldo. */
+    var soltada=false;
+    function soltar(){if(!soltada){soltada=true;viva.classList.remove('cargando');}}
+    function cargada(im){return new Promise(function(ok,mal){
+      if(im.complete){if(im.naturalWidth)ok();else mal();return;}
+      im.addEventListener('load',ok,{once:true});im.addEventListener('error',mal,{once:true});
+    });}
+    var capas=[].slice.call(viva.querySelectorAll('img'));
+    Promise.all(capas.map(cargada))
+      .then(function(){return Promise.all(capas.map(function(im){return im.decode?im.decode().catch(function(){}):0;}));})
+      .then(soltar,function(){mesa.classList.remove('viva-on');soltar();});
+    setTimeout(soltar,6000);
+    /* Tarjetas: llevan a su sección. "Pasa la página": página siguiente. PageFlip ignora los clics sobre <button>
+       (sus imágenes internas no reciben eventos), así que no se suma un segundo paso de página. */
+    viva.addEventListener('click',function(e){
+      var b=e.target.closest('button');
+      if(!b)return;
+      if(b.hasAttribute('data-pasa')){paso(1);return;}
+      for(var k=0;k<N;k++)if(info[k].id===b.dataset.ir){ir(k);return;}
+    });
+  }else if(viva){viva.parentNode.removeChild(viva);}
+
+  /* PageFlip pasa a vista de una página cuando el ancho es <= 2*minWidth: se ajusta el umbral al ancho elegido. */
+  function ajustar(){
+    medir();
+    if(pf){
+      var w=parseFloat(marco.style.width);
+      pf.getSettings().minWidth=w>=660?200:w;
+      pf.update();
+      setTimeout(function(){pintar(pf.getCurrentPageIndex());},0);
+    }
+  }
+  var tr;window.addEventListener('resize',function(){clearTimeout(tr);tr=setTimeout(ajustar,120);});
+  ajustar();
+
+  pasos.forEach(function(b){b.addEventListener('click',function(){paso(+b.dataset.paso);});});
+  enlaces.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();ir(+a.dataset.p);});});
+  document.addEventListener('keydown',function(e){
+    if(lupa.classList.contains('abierta')){teclaLupa(e);return;}
+    if(e.key==='ArrowRight'){e.preventDefault();paso(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();paso(-1);}
+  });
+
+  /* ---- Lectura ampliada: recorre todo el catálogo sin cerrar la capa ---- */
+  var NIV=[1,1.5,2,3];                     /* 1 = la página (o la doble página) ocupa el ancho del visor */
+  var lVis=document.getElementById('lVis'),lTitulo=document.getElementById('lTitulo'),lCuenta=document.getElementById('lCuenta');
+  var lPedir=document.getElementById('lPedir'),zPct=document.getElementById('zPct');
+  var zMenos=document.getElementById('zMenos'),zMas=document.getElementById('zMas'),zRest=document.getElementById('zRest');
+  var lAnt=document.getElementById('lAnt'),lSig=document.getElementById('lSig');
+  var li=0,lz=0,lDoble=false,lBase=0;
+  var fondo=[].slice.call(document.body.children).filter(function(el){return el!==lupa&&/^(HEADER|MAIN|DIV|FOOTER)$/.test(el.tagName);});
+
+  function lMedir(){
+    var cs=getComputedStyle(lVis);
+    var W=lVis.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    lDoble=W>=900;
+    lBase=Math.max(120,Math.min(lDoble?W/2:W,1055));
+  }
+  function zInicial(){return lVis.clientWidth<600?2:1;}   /* en celular el ancho justo no alcanza para leer */
+  function lVisibles(i){
+    if(!lDoble||i===0)return [i];
+    var izq=i%2===1?i:i-1;
+    return izq+1<N?[izq,izq+1]:[izq];
+  }
+  /* Aplica el zoom manteniendo fijo el punto (fx,fy) de la pantalla; sin punto, el centro del visor. */
+  function lAplicar(fx,fy){
+    var caja=lVis.getBoundingClientRect();
+    if(fx==null){fx=caja.left+caja.width/2;fy=caja.top+caja.height/2;}
+    var a=lupaHojas.getBoundingClientRect();
+    var u=a.width?(fx-a.left)/a.width:.5,v=a.height?(fy-a.top)/a.height:0;
+    var pw=Math.floor(lBase*lz),ims=lupaHojas.children;
+    for(var k=0;k<ims.length;k++)ims[k].style.width=pw+'px';
+    lupaHojas.style.width=(pw*ims.length)+'px';
+    if(a.width){
+      var b=lupaHojas.getBoundingClientRect();
+      lVis.scrollLeft+=b.left+u*b.width-fx;
+      lVis.scrollTop+=b.top+v*b.height-fy;
+    }
+    zPct.textContent=Math.round(lz*100)+'%';
+    zMenos.disabled=lz<=NIV[0]+.01;zMas.disabled=lz>=NIV[NIV.length-1]-.01;
+  }
+  function lPintar(i){
+    var v=lVisibles(Math.max(0,Math.min(N-1,i))),ts=[],cs=[];
+    li=v[0];
+    lupaHojas.textContent='';lupaHojas.style.width='';
+    v.forEach(function(k){
+      var im=document.createElement('img');im.src=info[k].src;im.alt=info[k].alt;im.width=1055;im.height=1492;im.draggable=false;
+      lupaHojas.appendChild(im);
+      if(ts.indexOf(info[k].t)<0)ts.push(info[k].t);cs=cs.concat(info[k].c);
+    });
+    lAplicar();lVis.scrollTop=0;lVis.scrollLeft=0;
+    lTitulo.textContent=ts.join(' · ');
+    lCuenta.textContent=(v.length>1?'Páginas '+(v[0]+1)+' y '+(v[1]+1):'Página '+(v[0]+1))+' de '+N;
+    lAnt.disabled=v[0]===0;lSig.disabled=v[v.length-1]===N-1;
+    lPedir.textContent='';
+    if(cs.length){
+      var b=document.createElement('b');b.textContent='Pedir información por WhatsApp';lPedir.appendChild(b);
+      cs.forEach(function(n){lPedir.appendChild(boton(n,'Hola FONACER, quiero información sobre el convenio '+n+' (portafolio digital).'));});
+    }else{
+      lPedir.appendChild(boton('Escribir a FONACER por WhatsApp','Hola FONACER, quiero información sobre los convenios (portafolio digital).'));
+    }
+    lPedir.scrollLeft=0;
+  }
+  function lPaso(d){
+    var v=lVisibles(li),j=d>0?v[v.length-1]+1:v[0]-1;
+    if(j<0||j>N-1)return;
+    lPintar(j);
+  }
+  function lZoom(z,fx,fy){
+    z=Math.max(NIV[0],Math.min(NIV[NIV.length-1],z));
+    if(Math.abs(z-lz)<.001)return;
+    lz=z;lAplicar(fx,fy);
+  }
+  function lEscalon(d){
+    var k,z=lz;
+    if(d>0){for(k=0;k<NIV.length;k++)if(NIV[k]>lz+.01){z=NIV[k];break;}}
+    else{for(k=NIV.length-1;k>=0;k--)if(NIV[k]<lz-.01){z=NIV[k];break;}}
+    lZoom(z);
+  }
+  function abrir(){
+    lupa.classList.add('abierta');
+    fondo.forEach(function(el){el.inert=true;});
+    lMedir();
+    if(!lz)lz=zInicial();
+    lPintar(visibles(actual)[0]);
+    document.getElementById('cerrar').focus();
+  }
+  function cerrar(){
+    lupa.classList.remove('abierta');
+    fondo.forEach(function(el){el.inert=false;});
+    lupaHojas.textContent='';
+    if(pf){
+      if(visibles(actual).indexOf(li)<0)pf.turnToPage(li);   /* el libro queda en la página que se leía ampliada */
+      pintar(pf.getCurrentPageIndex());
+    }else{ir(li);}
+    document.getElementById('ampliar').focus();
+  }
+  function teclaLupa(e){
+    var k=e.key;
+    if(k==='Escape'){e.preventDefault();cerrar();}
+    else if(k==='ArrowRight'){e.preventDefault();lPaso(1);}
+    else if(k==='ArrowLeft'){e.preventDefault();lPaso(-1);}
+    else if(k==='ArrowDown'){e.preventDefault();lVis.scrollTop+=90;}
+    else if(k==='ArrowUp'){e.preventDefault();lVis.scrollTop-=90;}
+    else if(k==='PageDown'){e.preventDefault();lVis.scrollTop+=lVis.clientHeight*.85;}
+    else if(k==='PageUp'){e.preventDefault();lVis.scrollTop-=lVis.clientHeight*.85;}
+    else if(k==='+'||k==='='){e.preventDefault();lEscalon(1);}
+    else if(k==='-'){e.preventDefault();lEscalon(-1);}
+    else if(k==='0'){e.preventDefault();lZoom(zInicial());}
+  }
+  document.getElementById('ampliar').addEventListener('click',abrir);
+  document.getElementById('cerrar').addEventListener('click',cerrar);
+  lAnt.addEventListener('click',function(){lPaso(-1);});
+  lSig.addEventListener('click',function(){lPaso(1);});
+  zMas.addEventListener('click',function(){lEscalon(1);});
+  zMenos.addEventListener('click',function(){lEscalon(-1);});
+  zRest.addEventListener('click',function(){lZoom(zInicial());});
+  window.addEventListener('resize',function(){
+    if(!lupa.classList.contains('abierta'))return;
+    var antes=lDoble;lMedir();
+    if(antes!==lDoble)lPintar(li);else lAplicar();
+  });
+  /* Ctrl + rueda (o pellizco en panel táctil) acerca y aleja sobre el puntero. */
+  lVis.addEventListener('wheel',function(e){
+    if(!e.ctrlKey)return;
+    e.preventDefault();
+    lZoom(lz*Math.exp(-e.deltaY*.01),e.clientX,e.clientY);
+  },{passive:false});
+  /* Táctil: pellizco con dos dedos para el zoom; deslizamiento lateral con un dedo para cambiar de página
+     (solo cuando la hoja ya está en su borde, para no pelear con el desplazamiento de la hoja ampliada). */
+  var toque=null,pellizco=null;
+  function separacion(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+  lVis.addEventListener('touchstart',function(e){
+    if(e.touches.length===2){pellizco={d:separacion(e.touches)||1,z:lz};toque=null;}
+    else if(e.touches.length===1){
+      var t=e.touches[0],max=lVis.scrollWidth-lVis.clientWidth;
+      toque={x:t.clientX,y:t.clientY,t:Date.now(),izq:lVis.scrollLeft<=2,der:lVis.scrollLeft>=max-2};
+    }
+  },{passive:true});
+  lVis.addEventListener('touchmove',function(e){
+    if(!pellizco||e.touches.length!==2)return;
+    e.preventDefault();
+    var t=e.touches;
+    lZoom(pellizco.z*separacion(t)/pellizco.d,(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2);
+  },{passive:false});
+  function finToque(e){
+    if(pellizco){if(e.touches.length<2)pellizco=null;toque=null;return;}
+    if(!toque||!e.changedTouches.length)return;
+    var t=e.changedTouches[0],dx=t.clientX-toque.x,dy=t.clientY-toque.y,q=toque;
+    toque=null;
+    if(e.type==='touchcancel'||Date.now()-q.t>700||Math.abs(dx)<56||Math.abs(dx)<1.6*Math.abs(dy))return;
+    if(dx<0&&q.der)lPaso(1);
+    else if(dx>0&&q.izq)lPaso(-1);
+  }
+  lVis.addEventListener('touchend',finToque);
+  lVis.addEventListener('touchcancel',finToque);
+  lupa.addEventListener('gesturestart',function(e){e.preventDefault();});   /* Safari: evita el zoom de toda la página */
+
+  if(!pf&&h0>0)paginas[h0].scrollIntoView({block:'start'});
+  pintar(pf?pf.getCurrentPageIndex():h0);
+  window.addEventListener('hashchange',function(){var i=desdeHash();if(i>=0)ir(i);});
+})();
+</script>
+</body>
+</html>
